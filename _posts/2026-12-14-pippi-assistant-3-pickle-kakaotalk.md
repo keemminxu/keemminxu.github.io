@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "피클과 카카오톡을 연동해서 단톡에서 피클을 사용해보자!"
+title: "개인 비서 봇 개발 일지 (3) 피클과 카카오톡 연결"
 title_en: "Using Pickle in a KakaoTalk Group Chat: Driving a Desktop AI App Through the macOS Accessibility API"
-date: 2026-12-14 14:22:33 +0900
+date: 2026-12-14 14:25:28 +0900
 categories: ["etc"]
 tags: ["pickle", "kakaotalk", "messengerbot-r", "macos-accessibility", "android-emulator", "swift", "python"]
 excerpt: "API가 없는 피클 데스크톱 앱을 카톡 단톡방에 붙였다. 메신저봇R이 받은 말을 맥북의 다리가 손쉬운 사용 API로 피클 채팅창에 넣고, 화면에 뜬 답을 읽어 방에 돌려준다."
