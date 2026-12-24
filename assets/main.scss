@@ -118,15 +118,15 @@
   --line: #3a3b40;
   --line-rgb: 192, 192, 192;
   --chip: #45464b;
-  --chrome: #C0C0C0;
-  --chrome-fg: #1c1d20;
-  --chrome-dim: #45464b;
+  --chrome: #2f3036;
+  --chrome-fg: #E4E4EA;
+  --chrome-dim: #A8A8B0;
   --frame: #C0C0C0;
   --shadow: #0b0c0e;
   --fg: #C0C0C0;
   --text: #E4E4EA;
   --bright: #FFFFFF;
-  --muted: #909090;            // 다크 배경(#1c1d20) 대비 약 5.3:1 (WCAG AA)
+  --muted: #A8A8B0;            // 다크 배경(#1c1d20) 대비 약 7.1:1 (WCAG AAA)
   --sub: #A8A8B0;
   --accent: #CBA040;           // muted gold
   --accent-fill: #CBA040;
@@ -142,10 +142,10 @@
   --term-dim: #909090;
   --phosphor: #55FF55;
   --tree: #55565c;
-  --btn: #C0C0C0;
-  --btn-hi: #ffffff;
-  --btn-lo: #5a5a5a;
-  --btn-press: #a8a8a8;
+  --btn: #3a3b40;
+  --btn-hi: #55565c;
+  --btn-lo: #0b0c0e;
+  --btn-press: #45464b;
   --input-bg: #0b0c0e;
   --input-fg: #E4E4EA;
   --hp-high: #3CDC68;
@@ -5612,4 +5612,10 @@ body.is-list .main-content { max-width: 1180px; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+}
+
+:root[data-theme="dark"] {
+  .footer-social a:hover,
+  .footer-link:hover,
+  .top-bar-brand:hover { color: #fff; }
 }
