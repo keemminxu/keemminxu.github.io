@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref }} # 실행이 뒤바뀌어 와도 늘 가지의 마지막 커밋을 짓는다. 글은 커밋 여럿으로 잇따라 올라온다
           persist-credentials: false
 
       - name: 게임 묶음 꺼내기
