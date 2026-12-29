@@ -91,7 +91,7 @@
       "where": {
         "and": [
           { "href_matches": "/*" },
-          { "not": { "href_matches": ["/assets/*", "/feed.xml", "/*.xml", "/*.json", "/*.txt", "/clinic/*"] } },
+          { "not": { "href_matches": ["/assets/*", "/feed.xml", "/*.xml", "/*.json", "/*.txt", "/clinic", "/clinic/*"] } },
           { "not": { "selector_matches": "[target=_blank], [download], [rel~=nofollow]" } }
         ]
       },
