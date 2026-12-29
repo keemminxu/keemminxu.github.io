@@ -5,3 +5,6 @@ _site/
 .claude/
 .jekyll-metadata
 assets/images/**/_candidates/
+
+# 게임 묶음은 공개 저장소에 넣지 않는다(.github/workflows/pages.yml)
+/clinic/

@@ -84,14 +84,14 @@
   </script>
 
   <!-- 미리 렌더링 (Speculation Rules) — 사이트 안 링크에 마우스를 올리거나 누르기 시작하면 다음 페이지를 미리 그려 둔다.
-       파일·피드·새 창 링크는 제외. AdSense 는 스스로 미리 렌더링 중에는 광고를 요청하지 않는다 -->
+       파일·피드·새 창 링크와 3D 게임(/clinic/)은 제외. AdSense 는 스스로 미리 렌더링 중에는 광고를 요청하지 않는다 -->
   <script type="speculationrules">
   {
     "prerender": [{
       "where": {
         "and": [
           { "href_matches": "/*" },
-          { "not": { "href_matches": ["/assets/*", "/feed.xml", "/*.xml", "/*.json", "/*.txt"] } },
+          { "not": { "href_matches": ["/assets/*", "/feed.xml", "/*.xml", "/*.json", "/*.txt", "/clinic/*"] } },
           { "not": { "selector_matches": "[target=_blank], [download], [rel~=nofollow]" } }
         ]
       },
