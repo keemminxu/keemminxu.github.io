@@ -130,13 +130,14 @@
     inv.pre.textContent = rows.join('\n');
   }
 
-  // 세 마리 + 여백 6칸이 README 본문 폭에 들어가는 글자 크기 (JetBrains Mono 글자 폭 0.6em, 최대 10px).
+  // 세 마리 + 여백 6칸이 README 본문의 폭과 높이에 들어가는 글자 크기 (JetBrains Mono 글자 폭 0.6em, 최대 10px).
   // CSS 컨테이너 단위(cqw)는 모바일 세로 쌓기에서 높이 측정 때 0으로 풀려 창이 잘리므로 여기서 잰다.
   var body = pres[0].parentNode;
   function fit() {
     var cs = getComputedStyle(body);
     var inner = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var size = Math.min(10, inner / (W * pres.length + 6) / 0.6);
+    var tall = body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var size = Math.min(10, inner / (W * pres.length + 6) / 0.6, tall / H);
     for (var i = 0; i < pres.length; i++) pres[i].style.fontSize = size + 'px';
   }
   fit();

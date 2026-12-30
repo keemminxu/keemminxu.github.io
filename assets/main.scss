@@ -1159,13 +1159,28 @@ body.is-home .main-content {
   font-family: $font-code;
 }
 
-// 인베이더 세 마리를 가로로 — 남는 높이 가운데에 오도록 본문이 창 높이를 채운다
+// 소개 문장 — 본문 도트 글꼴이라 크기를 바꾸지 않는다
+.greeting-text {
+  padding: 12px 20px 0;
+  font-family: $font-content;
+  font-size: $font-content-size;
+  line-height: 1.5;
+  color: var(--term-text);
+  word-break: keep-all;
+  text-wrap: balance;    // 좁은 화면에서 마지막 낱말만 다음 줄로 떨어지지 않게
+
+  p { margin: 0; }
+}
+
+// 인베이더 세 마리를 가로로 — 소개 문장 아래 남는 높이를 채운다. 그림 크기는 invader.js 가 이 칸에 맞추므로
+// 그림이 창을 밀어 키우지 않는다(콘솔과 플러그인 카드의 아래 끝이 계속 맞는다)
 .greeting-body {
-  flex: 1 1 auto;
+  flex: 1 1 0px;
+  min-height: 82px;
   display: flex;
   align-items: center;
   justify-content: space-evenly;
-  padding: 16px 20px 18px;
+  padding: 10px 20px 14px;
 }
 
 // ── Fab 플러그인 카드 (README 아래) ──
@@ -2860,7 +2875,8 @@ div.highlighter-rouge {
   }
 
   .greeting-titlebar { font-size: 0.7rem; }
-  .greeting-body { padding: 12px 12px 14px; }
+  .greeting-text { padding: 12px 12px 0; }
+  .greeting-body { padding: 10px 12px 14px; }
 
   // 소개글
   .hero-welcome {
