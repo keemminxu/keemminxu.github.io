@@ -1,8 +1,8 @@
 # 홈페이지를 지어 올린다. main에 올라온 것만 실제로 나가고, feature/ 가지는 지어지는지만 본다.
 #
-# /clinic/의 게임은 이 공개 저장소에 없다. 초안 릴리스 clinic에 묶음 파일로 올려 두고 여기서 꺼내 쓴다.
+# /01cc/의 게임은 이 공개 저장소에 없다. 초안 릴리스 clinic에 묶음 파일로 올려 두고 여기서 꺼내 쓴다.
 # 초안은 저장소에 쓸 수 있는 사람에게만 보이니 내보내기(Publish)를 누르지 않는다.
-# 어느 묶음을 쓸지는 .github/clinic.sha256이 정한다. 파일이 없거나 내용이 다르면 여기서 멈추고, 올라가 있던 홈페이지가 그대로 남는다.
+# 어느 묶음을 쓸지는 .github/01cc.sha256이 정한다. clinic.sha256은 옛 주소(/clinic/)의 마지막 판이다. 옛 주소에서 게임을 열어 둔 사람이 하던 것을 마치게 조각만 남기고, 첫 화면은 clinic.html이 새 주소로 넘긴다. 파일이 없거나 내용이 다르면 여기서 멈추고, 올라가 있던 홈페이지가 그대로 남는다.
 name: 홈페이지 올리기
 
 on:
@@ -31,10 +31,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          read -r _ pack < .github/clinic.sha256
-          gh release download clinic --pattern "$pack" --dir "$RUNNER_TEMP"
-          (cd "$RUNNER_TEMP" && sha256sum --check --strict "$GITHUB_WORKSPACE/.github/clinic.sha256")
-          tar -xzf "$RUNNER_TEMP/$pack" clinic
+          for at in 01cc clinic; do
+            read -r _ pack < ".github/$at.sha256"
+            gh release download clinic --pattern "$pack" --dir "$RUNNER_TEMP"
+            (cd "$RUNNER_TEMP" && sha256sum --check --strict "$GITHUB_WORKSPACE/.github/$at.sha256")
+            tar -xzf "$RUNNER_TEMP/$pack" --exclude clinic/index.html "$at"
+          done
 
       - uses: actions/jekyll-build-pages@v1
 
